@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace domain below with your live domain before hosting
+Sitemap: https://krbhattassociates.com/sitemap.xml
