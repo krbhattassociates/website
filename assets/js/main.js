@@ -2,18 +2,17 @@
    K R Bhatt & Associates — Client Scripts
    1. BCI disclaimer on first visit (must be accepted before using the site)
    2. Responsive navigation (mobile menu + Services dropdown)
-   3. Accessible form validation + enquiry message (WhatsApp / Email)
+   3. Accessible form validation + enquiry message (WhatsApp)
    4. Services directory search filter
    5. Google Map loads only after the visitor clicks (privacy)
 
    No third-party scripts are loaded. Nothing is sent to any server:
-   the enquiry form only builds a WhatsApp / email message on the visitor's
+   the enquiry form only builds a WhatsApp message on the visitor's
    own device, and the visitor decides whether to send it.
    ========================================================================== */
 
 const ROOT = new URL("../../", import.meta.url); // site root (assets/js/ -> /)
-const FIRM_PHONE_WA = "919023052301";
-const FIRM_EMAIL = "adv.kinjalbhatt@gmail.com";
+const FIRM_PHONE_WA = "919173703690";
 
 /* --------------------------------------------------------------------------
    Tiny storage helpers (storage can be blocked, so never let it throw)
@@ -265,7 +264,6 @@ const DISCLAIMER_VERSION = "2026-12-02"; // change this date to show the notice 
         "Hello K R Bhatt & Associates,",
         `Name: ${name}`,
         `Phone: ${val("phone")}`,
-        val("email") ? `Email: ${val("email")}` : null,
         `Practice area: ${service}`,
         val("message") ? `Query: ${val("message")}` : null
       ]
@@ -274,12 +272,7 @@ const DISCLAIMER_VERSION = "2026-12-02"; // change this date to show the notice 
 
       const statusBox = form.querySelector(".form-status");
       const waBtn = form.querySelector("[data-wa-dispatch]");
-      const mailBtn = form.querySelector("[data-mail-dispatch]");
       if (waBtn) waBtn.href = `https://wa.me/${FIRM_PHONE_WA}?text=${encodeURIComponent(summary)}`;
-      if (mailBtn) {
-        const subject = `Enquiry: ${service} (${name})`;
-        mailBtn.href = `mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
-      }
       if (statusBox) {
         statusBox.hidden = false;
         statusBox.focus?.();
