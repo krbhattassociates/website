@@ -16,20 +16,18 @@ const FIRM_PHONE_WA = "919173703690";
 
 /* --------------------------------------------------------------------------
    Tiny storage helpers (storage can be blocked, so never let it throw)
+   Uses sessionStorage: it is cleared when the visitor closes the tab,
+   so the disclaimer is shown again on every new visit.
    -------------------------------------------------------------------------- */
 const store = {
   get(key) {
     try {
-      return window.localStorage.getItem(key) ?? window.sessionStorage.getItem(key);
+      return window.sessionStorage.getItem(key);
     } catch (_) {
       return null;
     }
   },
   set(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-      return;
-    } catch (_) {}
     try {
       window.sessionStorage.setItem(key, value);
     } catch (_) {}
@@ -37,10 +35,16 @@ const store = {
 };
 
 /* --------------------------------------------------------------------------
-   1. BCI Disclaimer (shown once, before the visitor uses the website)
+   1. BCI Disclaimer (shown on EVERY new visit, before the visitor uses the
+      website; not repeated on each page while the visitor clicks around)
    -------------------------------------------------------------------------- */
 const DISCLAIMER_KEY = "krba_disclaimer_ack";
-const DISCLAIMER_VERSION = "2026-12-02"; // change this date to show the notice again to everyone
+const DISCLAIMER_VERSION = "2026-12-02";
+
+// Remove the old "remember forever" note saved by the earlier version of this site
+try {
+  window.localStorage.removeItem(DISCLAIMER_KEY);
+} catch (_) {}
 
 (() => {
   if (document.body.hasAttribute("data-no-gate")) return; // disclaimer & privacy pages
