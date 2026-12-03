@@ -876,6 +876,25 @@ a:hover {
   color: var(--bronze-text);
 }
 
+/* Several sidebar boxes stacked (e.g. Trademark Registration page) */
+.sidebar-stack {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.sidebar-stack .hint {
+  margin-block: 1rem 0;
+}
+
+/* Links inside lists and table text stay readable */
+.service-list a,
+.prose a:not(.btn) {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 /* ==========================================================================
    Search & Filter on Services Hub
    ========================================================================== */
